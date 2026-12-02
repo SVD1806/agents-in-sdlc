@@ -46,26 +46,27 @@ Para facilitar el inicio, el proyecto incluye un conjunto de archivos de instruc
 
    ![Barra de herramientas superior de la aplicación GitHub Copilot con una flecha que señala el botón Toggle review panel situado a la derecha de Create PR](../../../_images/app-2-review-panel.png)
 
-3. Selecciona el icono **+** para abrir un panel nuevo.
+3. Selecciona el icono **+** para **Open in panel** y abrir un canvas nuevo.
 4. Selecciona **Files**.
-5. Selecciona el icono **Gear** y comprueba que **Show hidden files** esté marcado.
+5. Selecciona el icono **Gear** y confirma que **Show hidden files** está marcado.
 6. Ve a `.github/copilot-instructions.md`.
-7. Explora el archivo. Observa la breve descripción del proyecto y secciones como **Agent notes**, **Code standards**, **Scripts** y **Repository Structure**. En **Code standards**, fíjate en las directrices anidadas de **GitHub Actions Workflows**. Se aplican a cualquier interacción con Copilot.
+7. Explora el archivo. Observa la breve descripción del proyecto y secciones como **Agent notes**, **Code standards**, **Scripts** y **Repository Structure**. En **Code standards**, fíjate en las pautas anidadas para **GitHub Actions Workflows**. Se aplican a todas las interacciones con Copilot.
 8. Ve a la carpeta `.github/instructions` y explora los archivos. Observa que hay instrucciones para archivos de Astro, la capa de datos de Drizzle, pruebas y otros elementos.
-9. Abre `.github/instructions/unit-tests.instructions.md`. Observa el campo `applyTo` de la parte superior: establece un patrón glob, relativo a la raíz del repositorio, que determina a qué archivos se aplican las instrucciones. En este caso, coincidirá cualquier archivo de prueba de TypeScript, por ejemplo, uno que cumpla `**/*.test.ts`.
+9. Abre `.github/instructions/unit-tests.instructions.md`. Observa el campo `applyTo` de la parte superior: establece un patrón glob, relativo a la raíz del repositorio, que determina a qué archivos se aplican las instrucciones. En este caso, coincide con cualquier archivo de prueba de TypeScript, por ejemplo, uno que cumpla `**/*.test.ts`.
 10. Examina las instrucciones específicas para crear pruebas unitarias en este proyecto.
 11. Por último, abre `.github/instructions/drizzle.instructions.md` y desplázate hasta el final. Observa los vínculos a otros archivos de instrucciones, como `unit-tests.instructions.md`, y a archivos existentes del proyecto. De este modo puedes dividir conjuntos de instrucciones grandes en archivos más pequeños y reutilizables, y señalar a Copilot ejemplos que debe seguir al generar código. Las rutas son relativas al archivo de instrucciones, no a la raíz del repositorio.
 
 ## Actualizar los archivos de instrucciones según las directrices del equipo
 
-Aunque los archivos existentes son un buen punto de partida, todavía hay algunas carencias. Modifiquemos el archivo principal `copilot-instructions.md` para garantizar que se añadan [comentarios TSDoc][tsdoc] a todos los archivos de TypeScript que se generen.
+Aunque los archivos existentes son un buen punto de partida, todavía hay algunas carencias. Modifiquemos el archivo principal `copilot-instructions.md` para garantizar que se añadan [comentarios TSDoc][tsdoc] a los archivos TypeScript nuevos.
 
 > [!NOTE]
 > Como los archivos de instrucciones influyen mucho en el código que genera Copilot, debes asegurarte de que lo orienten con claridad. Puedes pedir a Copilot que cree una primera versión y, después, revisarla para comprobar que las actualizaciones cumplen los requisitos. También puedes consultar una [colección de archivos de instrucciones en Awesome Copilot][awesome-copilot] como punto de partida.
 
 1. En el mismo lienzo de archivos, ve a `.github/copilot-instructions.md`.
-2. Busca el encabezado **Code formatting requirements**, aproximadamente a mitad del archivo.
-3. Añade lo siguiente como último punto debajo de ese encabezado:
+2. Cambia a la vista de código fuente editable seleccionando el botón de código (el icono `<>`) de la barra de herramientas del archivo.
+3. Busca el encabezado **Code formatting requirements**, aproximadamente a mitad del archivo.
+4. Añade lo siguiente como último punto debajo de ese encabezado:
 
    ```plaintext
    All new TypeScript should contain TSDocs comments for documentation purposes.

@@ -1,6 +1,7 @@
 ---
 slug: es-es/real-world-development/vscode
-title: "VS Code"
+title: "Visual Studio Code"
+description: "Desarrolla, verifica y entrega dos cambios en Tailspin Toys mientras aprendes sobre el modo de agente de Copilot Chat, las herramientas MCP, los agentes personalizados y los flujos de trabajo de solicitudes de incorporación de cambios en VS Code."
 authors:
   - geektrainer
 lastUpdated: 2026-06-30
