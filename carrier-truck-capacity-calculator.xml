@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Title>Carrier and Truck Capacity Calculator</Title>
+  <Subject>Estimate truck carrier capacity by dimensions and payload weight</Subject>
+  <Author>GitHub Copilot</Author>
+ </DocumentProperties>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center"/><Font ss:FontName="Calibri" ss:Size="11"/><Interior/></Style>
+  <Style ss:ID="Title"><Font ss:FontName="Calibri" ss:Size="16" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#17365D" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>
+  <Style ss:ID="Section"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#4472C4" ss:Pattern="Solid"/></Style>
+  <Style ss:ID="Input"><Interior ss:Color="#FFF2CC" ss:Pattern="Solid"/><NumberFormat ss:Format="0.##"/></Style>
+  <Style ss:ID="InputInteger"><Interior ss:Color="#FFF2CC" ss:Pattern="Solid"/><NumberFormat ss:Format="0"/></Style>
+  <Style ss:ID="Result"><Interior ss:Color="#E2F0D9" ss:Pattern="Solid"/><Font ss:Bold="1"/><NumberFormat ss:Format="0"/></Style>
+  <Style ss:ID="ResultWeight"><Interior ss:Color="#E2F0D9" ss:Pattern="Solid"/><Font ss:Bold="1"/><NumberFormat ss:Format="#,##0.##"/></Style>
+  <Style ss:ID="Label"><Font ss:Bold="1"/></Style>
+  <Style ss:ID="Note"><Font ss:Italic="1" ss:Color="#666666" ss:Size="10"/><Alignment ss:WrapText="1" ss:Vertical="Top"/></Style>
+  <Style ss:ID="TableHeader"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#5B9BD5" ss:Pattern="Solid"/></Style>
+ </Styles>
+ <Worksheet ss:Name="Capacity Calculator">
+  <Table ss:ExpandedColumnCount="3" ss:ExpandedRowCount="26" x:FullColumns="1" x:FullRows="1">
+   <Column ss:Width="265"/><Column ss:Width="120"/><Column ss:Width="390"/>
+   <Row ss:Height="28"><Cell ss:MergeAcross="2" ss:StyleID="Title"><Data ss:Type="String">Carrier &amp; Truck Capacity Calculator</Data></Cell></Row>
+   <Row><Cell ss:MergeAcross="2"><Data ss:Type="String">Enter truck and carrier measurements in inches and weights in pounds. Yellow cells are editable inputs.</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Section"><Data ss:Type="String">TRUCK INPUTS</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Interior length</Data></Cell><Cell ss:StyleID="Input"><Data ss:Type="Number">600</Data></Cell><Cell><Data ss:Type="String">inches</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Interior width</Data></Cell><Cell ss:StyleID="Input"><Data ss:Type="Number">96</Data></Cell><Cell><Data ss:Type="String">inches</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Interior height</Data></Cell><Cell ss:StyleID="Input"><Data ss:Type="Number">96</Data></Cell><Cell><Data ss:Type="String">inches</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Available payload capacity</Data></Cell><Cell ss:StyleID="Input"><Data ss:Type="Number">45000</Data></Cell><Cell><Data ss:Type="String">pounds; enter payload available for freight, not gross vehicle weight</Data></Cell></Row>
+   <Row/><Row/><Row><Cell ss:StyleID="Section"><Data ss:Type="String">CARRIER INPUTS</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Carrier length</Data></Cell><Cell ss:StyleID="Input"><Data ss:Type="Number">48</Data></Cell><Cell><Data ss:Type="String">inches</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Carrier width</Data></Cell><Cell ss:StyleID="Input"><Data ss:Type="Number">40</Data></Cell><Cell><Data ss:Type="String">inches</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Carrier height</Data></Cell><Cell ss:StyleID="Input"><Data ss:Type="Number">48</Data></Cell><Cell><Data ss:Type="String">inches</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Weight per loaded carrier</Data></Cell><Cell ss:StyleID="Input"><Data ss:Type="Number">500</Data></Cell><Cell><Data ss:Type="String">pounds</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Maximum stackable layers</Data></Cell><Cell ss:StyleID="InputInteger"><Data ss:Type="Number">99</Data></Cell><Cell><Data ss:Type="String">Use 1 if carriers cannot be stacked; otherwise enter the safe stacking limit</Data></Cell></Row>
+   <Row/><Row><Cell ss:StyleID="Section"><Data ss:Type="String">CAPACITY RESULTS</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Carriers per layer — length/width orientation</Data></Cell><Cell ss:StyleID="Result" ss:Formula="=INT(R[-13]C/R[-7]C)*INT(R[-12]C/R[-6]C)"><Data ss:Type="Number">0</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Carriers per layer — rotated footprint</Data></Cell><Cell ss:StyleID="Result" ss:Formula="=INT(R[-13]C/R[-6]C)*INT(R[-12]C/R[-7]C)"><Data ss:Type="Number">0</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Best carriers per layer</Data></Cell><Cell ss:StyleID="Result" ss:Formula="=MAX(R[-2]C:R[-1]C)"><Data ss:Type="Number">0</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Usable layers (height and stack limit)</Data></Cell><Cell ss:StyleID="Result" ss:Formula="=MIN(INT(R[-14]C/R[-8]C),R[-6]C)"><Data ss:Type="Number">0</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Dimension-limited carrier capacity</Data></Cell><Cell ss:StyleID="Result" ss:Formula="=R[-2]C*R[-1]C"><Data ss:Type="Number">0</Data></Cell><Cell><Data ss:Type="String">Best layer layout × usable layers</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Weight-limited carrier capacity</Data></Cell><Cell ss:StyleID="Result" ss:Formula="=INT(R[-15]C/R[-9]C)"><Data ss:Type="Number">0</Data></Cell><Cell><Data ss:Type="String">Payload capacity ÷ weight per loaded carrier</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">MAX CARRIERS TO LOAD</Data></Cell><Cell ss:StyleID="Result" ss:Formula="=MIN(R[-2]C:R[-1]C)"><Data ss:Type="Number">0</Data></Cell><Cell><Data ss:Type="String">Lower of dimension and weight limits</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Total load weight at this count</Data></Cell><Cell ss:StyleID="ResultWeight" ss:Formula="=R[-1]C*R[-11]C"><Data ss:Type="Number">0</Data></Cell><Cell><Data ss:Type="String">pounds</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Limiting factor</Data></Cell><Cell ss:StyleID="Result" ss:Formula="=IF(R[-2]C&lt;R[-5]C,&quot;Weight&quot;,IF(R[-5]C&lt;R[-2]C,&quot;Dimensions&quot;,&quot;Both equal&quot;))"><Data ss:Type="String">-</Data></Cell></Row>
+   <Row ss:Height="36"><Cell ss:MergeAcross="2" ss:StyleID="Note"><Data ss:Type="String">Planning estimate only: assumes rectangular, upright carriers; a uniform orientation and full layer grid; no nesting, overhang, loading clearance, axle limits, or uneven weight distribution. Actual safe/legal capacity may be lower. Validate truck payload, dimensions, restraints, and carrier stacking strength before loading.</Data></Cell></Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FreezePanes/><FrozenNoSplit/><SplitHorizontal>3</SplitHorizontal><TopRowBottomPane>3</TopRowBottomPane><ActivePane>2</ActivePane><Panes><Pane><Number>3</Number></Pane><Pane><Number>2</Number><ActiveRow>3</ActiveRow></Pane></Panes><ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+ </Worksheet>
+ <Worksheet ss:Name="How to Use">
+  <Table ss:ExpandedColumnCount="2" ss:ExpandedRowCount="10" x:FullColumns="1" x:FullRows="1">
+   <Column ss:Width="185"/><Column ss:Width="650"/>
+   <Row ss:Height="28"><Cell ss:MergeAcross="1" ss:StyleID="Title"><Data ss:Type="String">How to use this workbook</Data></Cell></Row>
+   <Row><Cell ss:StyleID="TableHeader"><Data ss:Type="String">Step</Data></Cell><Cell ss:StyleID="TableHeader"><Data ss:Type="String">Instructions</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">1. Truck dimensions</Data></Cell><Cell><Data ss:Type="String">Enter the usable interior length, width, and height of the truck in inches. Use clear interior dimensions after accounting for obstructions.</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">2. Payload</Data></Cell><Cell><Data ss:Type="String">Enter the freight payload capacity remaining for this load in pounds. Do not enter gross vehicle weight rating here.</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">3. Carrier dimensions</Data></Cell><Cell><Data ss:Type="String">Enter each loaded carrier's outside length, width, and height in inches.</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">4. Carrier weight</Data></Cell><Cell><Data ss:Type="String">Enter the total weight of one loaded carrier in pounds (carrier plus contents, as applicable).</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">5. Stacking</Data></Cell><Cell><Data ss:Type="String">Enter the maximum safe number of layers. The calculator also checks how many layers physically fit by truck height. Enter 1 for non-stackable carriers.</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">6. Read the result</Data></Cell><Cell><Data ss:Type="String">The recommended maximum is the smaller of the dimension-based count and the payload-based count. Total load weight and the factor limiting capacity are shown.</Data></Cell></Row>
+   <Row ss:Height="40"><Cell ss:StyleID="Section"><Data ss:Type="String">Method &amp; limits</Data></Cell><Cell ss:StyleID="Note"><Data ss:Type="String">The layout compares two simple rectangular grid patterns per layer (carrier length/width and rotated length/width), then applies usable vertical layers. It does not solve irregular mixed-orientation packing, support/strength constraints, axle distribution, access clearance, or regulatory requirements. Treat the estimate as a starting point and verify the actual load plan and vehicle limits.</Data></Cell></Row>
+   <Row><Cell ss:StyleID="Label"><Data ss:Type="String">Units</Data></Cell><Cell><Data ss:Type="String">All dimensions: inches. All weights: pounds. Do not mix units.</Data></Cell></Row>
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
+ </Worksheet>
+</Workbook>
